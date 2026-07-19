@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sweet Street Bakery</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/scripts/script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <p class="eyebrow">Est. Shiraz, Iran</p>
+        <h1 class="title">Sweet Street Bakery</h1>
+        <p class="subtitle">
+          Small batch cupcakes, macarons &amp; pretzels — baked to order
+        </p>
+      </div>
+    </header>
+
+    <button
+      id="cart-btn"
+      type="button"
+      class="btn cart-toggle"
+      aria-label="Toggle order ticket"
+    >
+      <svg
+        class="cart-icon"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M6 8h12l-1.2 10.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M9 8V6a3 3 0 0 1 6 0v2"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+        />
+      </svg>
+      <span><span id="show-hide-cart">Show</span> Order</span>
+      <span id="cart-badge" class="cart-badge" hidden>0</span>
+    </button>
+
+    <div id="cart-overlay"></div>
+
+    <main>
+      <div id="cart-container" aria-hidden="true">
+        <div class="ticket-torn-edge" aria-hidden="true"></div>
+        <div class="ticket-body">
+          <div class="ticket-head">
+            <p class="ticket-label">Order Ticket</p>
+            <button class="btn" id="clear-cart-btn">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M4 7h16M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2m2 0-.8 12.2a2 2 0 0 1-2 1.8H8.8a2 2 0 0 1-2-1.8L6 7"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              Clear
+            </button>
+          </div>
+
+          <div id="products-container">
+            <p class="empty-ticket">
+              Your ticket is empty — pick something sweet.
+            </p>
+          </div>
+
+          <div class="ticket-rule" aria-hidden="true"></div>
+
+          <div class="ticket-line">
+            <span>Items</span><span id="total-items">0</span>
+          </div>
+          <div class="ticket-line">
+            <span>Subtotal</span><span id="subtotal">$0.00</span>
+          </div>
+          <div class="ticket-line">
+            <span>Tax</span><span id="taxes">$0.00</span>
+          </div>
+
+          <div class="ticket-total">
+            <span>Total</span>
+            <span id="total">$0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <section id="dessert-card-container" aria-label="Dessert menu"></section>
+    </main>
+  </body>
+</html>
